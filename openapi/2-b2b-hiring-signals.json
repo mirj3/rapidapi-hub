@@ -1,0 +1,33 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "B2B Hiring & Buying-Intent Signal Radar API",
+    "version": "1.0.0",
+    "description": "Auto-detect and fetch live jobs from Greenhouse, Lever, and Ashby public ATS boards with automatic SaaS tech-stack detection, 6 B2B buying-intent signals, salary extraction, and company intent scoring."
+  },
+  "servers": [{ "url": "https://YOUR-RENDER-URL.onrender.com" }],
+  "paths": {
+    "/v1/b2b/hiring-signals": {
+      "post": {
+        "summary": "Extract B2B Hiring & Buying-Intent Signals",
+        "description": "Pass company slugs or ATS career URLs to receive enriched job postings, detected SaaS tech stack, salary ranges, and a 0-100 company buying-intent leaderboard.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "companies": ["stripe", "ramp", "palantir"],
+                "keywords": [],
+                "remoteOnly": false,
+                "maxJobsPerCompany": 20
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Enriched B2B hiring signals and company summary." }
+        }
+      }
+    }
+  }
+}

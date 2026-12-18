@@ -1,0 +1,14 @@
+{
+  "name": "rapidapi-5in1-b2b-fintech-hub",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency unified HTTP API backend hosting 5 monetized B2B & Fintech APIs for RapidAPI Marketplace.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test:smoke": "node src/smoke_test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Shopify Store Qualifier, Ad Pixels & App Stack API",
+    "version": "1.0.0",
+    "description": "Qualify Shopify stores for B2B lead generation: verify Shopify status, sample catalog size and AOV pricing, detect Meta/Google/TikTok ad pixels, 28+ installed Shopify apps, public emails, socials, and 0-100 merchant score."
+  },
+  "servers": [{ "url": "https://YOUR-RENDER-URL.onrender.com" }],
+  "paths": {
+    "/v1/shopify/qualify": {
+      "post": {
+        "summary": "Bulk-Qualify Shopify Stores",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "domains": ["allbirds.com", "brooklinen.com", "gymshark.com"],
+                "shopifyOnly": false,
+                "checkContactPage": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Qualified Shopify store profiles and summary." }
+        }
+      },
+      "get": {
+        "summary": "Quick-Qualify Single or Comma-Separated Shopify Domains",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "example": "brooklinen.com" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Qualified Shopify store profile." }
+        }
+      }
+    }
+  }
+}

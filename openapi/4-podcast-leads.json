@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Podcast Host Email, Sponsor & Promo-Code API",
+    "version": "1.0.0",
+    "description": "Search Apple Podcasts and audit public RSS feeds for DNS MX-verified host emails, active sponsors, promo codes, publishing cadence, hosting providers, and 0-100 outreach readiness scores."
+  },
+  "servers": [{ "url": "https://YOUR-RENDER-URL.onrender.com" }],
+  "paths": {
+    "/v1/podcasts/leads": {
+      "post": {
+        "summary": "Search & Audit Podcast Leads",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "searchTerm": "saas",
+                "country": "US",
+                "limit": 10,
+                "activeOnly": false,
+                "verifyEmailMx": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Audited podcast leads with MX-verified emails and sponsors." }
+        }
+      },
+      "get": {
+        "summary": "Quick Search Podcast Leads",
+        "parameters": [
+          { "name": "searchTerm", "in": "query", "required": true, "schema": { "type": "string", "example": "saas" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "example": 10 } },
+          { "name": "country", "in": "query", "required": false, "schema": { "type": "string", "example": "US" } }
+        ],
+        "responses": {
+          "200": { "description": "Audited podcast leads." }
+        }
+      }
+    }
+  }
+}

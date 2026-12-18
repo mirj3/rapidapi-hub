@@ -1,0 +1,38 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GEO & AI-Search Readiness Auditor API (llms.txt & AI Bots)",
+    "version": "1.0.0",
+    "description": "Audit websites and competitors for Generative Engine Optimization (GEO) and AI search visibility: /llms.txt, robots.txt rules for 7 AI crawlers, Schema.org JSON-LD, sitemap.xml, SSR extractability, and 0-100 GEO score."
+  },
+  "servers": [{ "url": "https://YOUR-RENDER-URL.onrender.com" }],
+  "paths": {
+    "/v1/geo/audit": {
+      "post": {
+        "summary": "Batch GEO & AI-Search Readiness Audit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "domains": ["stripe.com", "apify.com", "shopify.com"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "GEO readiness audit results and competitor leaderboard." }
+        }
+      },
+      "get": {
+        "summary": "Quick GEO Audit for One Domain",
+        "parameters": [
+          { "name": "domain", "in": "query", "required": true, "schema": { "type": "string", "example": "stripe.com" } }
+        ],
+        "responses": {
+          "200": { "description": "GEO readiness audit result." }
+        }
+      }
+    }
+  }
+}

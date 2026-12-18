@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ETF & Stock Portfolio Look-Through & Stress-Test API",
+    "version": "1.0.0",
+    "description": "Compute true underlying single-stock exposure across ETFs and individual stocks, ETF overlap matrices, 100% look-through sector concentration, portfolio Beta, and multi-scenario bear-market drawdown stress tests."
+  },
+  "servers": [{ "url": "https://YOUR-RENDER-URL.onrender.com" }],
+  "paths": {
+    "/v1/portfolio/analyze": {
+      "post": {
+        "summary": "Analyze Portfolio Look-Through & Stress Tests",
+        "description": "Accepts ETF and stock holdings (weights or USD amounts) and returns true underlying exposure, overlap matrix, sector breakdown, Beta, risk alerts, and 3 bear-market stress tests.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "portfolio": [
+                  { "symbol": "SPY", "weight": 35 },
+                  { "symbol": "QQQ", "weight": 15 },
+                  { "symbol": "BRK.B", "weight": 15 },
+                  { "symbol": "TSM", "weight": 10 },
+                  { "symbol": "AVGO", "weight": 8 },
+                  { "symbol": "GOOGL", "weight": 7 },
+                  { "symbol": "NVDA", "weight": 5 },
+                  { "symbol": "SGOV", "weight": 5 }
+                ],
+                "totalCapitalUsd": 50000,
+                "mergeShareClasses": true,
+                "concentrationAlertThresholdPct": 10
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Complete portfolio look-through and stress-test report." }
+        }
+      }
+    }
+  }
+}
